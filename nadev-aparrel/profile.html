@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NaDev Apprl | Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #0f0f1e;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(102, 126, 234, 0.3) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(245, 87, 108, 0.3) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slide {
+            display: none;
+        }
+
+        .slide.active {
+            display: block;
+            animation: fadeSlide 0.6s ease;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-white">
+    <nav class="glass sticky top-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-3xl" role="img" aria-label="Shopping bag">🛍️</span>
+                <h1 class="text-2xl font-bold">NaDev Apprl</h1>
+            </div>
+            <div class="flex items-center space-x-6">
+                <a href="shop.html" class="hover:text-purple-400 transition" aria-label="Home page">
+                    <i class="fas fa-home mr-2"></i>Home
+                </a>
+                <div class="relative inline-flex">
+                    <a href="cart.html" class="hover:text-purple-400 transition" aria-label="Cart page">
+                        <i class="fas fa-shopping-cart mr-2"></i>Cart
+                    </a>
+                    <span id="cartBadge" class="absolute -top-2 -right-3 bg-pink-500 text-white text-xs font-bold min-w-[18px] h-[18px] rounded-full hidden items-center justify-center px-1">0</span>
+                </div>
+                <a href="dashboard.html" class="hover:text-purple-400 transition" aria-label="Dashboard page">
+                    <i class="fas fa-chart-line mr-2"></i>Dashboard
+                </a>
+                <div class="relative group">
+                    <button class="w-10 h-10 rounded-full bg-purple-500/30 border border-purple-400 flex items-center justify-center transition" aria-label="Open profile menu" title="Profile">
+                        <i class="fas fa-user text-white"></i>
+                    </button>
+                    <div class="absolute right-0 mt-3 w-44 glass rounded-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition z-50">
+                        <a href="profile.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition">
+                            <i class="fas fa-user-circle text-purple-300"></i>My Profile
+                        </a>
+                        <button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-400 hover:bg-red-500/10 transition">
+                            <i class="fas fa-sign-out-alt"></i>Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        <section class="glass rounded-3xl p-8 md:p-12 mb-10">
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+                <div class="w-32 h-32 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 border border-white/20 flex items-center justify-center shadow-2xl shadow-purple-900/30 shrink-0">
+                    <i class="fas fa-user text-5xl text-white"></i>
+                </div>
+
+                <div class="flex-1 text-center md:text-left">
+                    <p class="text-white/50 text-sm uppercase tracking-widest mb-2">Profile Brand</p>
+                    <h2 id="profileName" class="text-4xl md:text-5xl font-bold gradient-text mb-3">NaDev Apprl</h2>
+                    <p class="text-white/60 mb-8 max-w-2xl">Portfolio website toko fashion lokal yang menampilkan katalog produk, fitur CRUD, cart, dashboard penjualan, kontak, media sosial, dan review pelanggan.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="glass rounded-2xl p-5">
+                            <p class="text-white/50 text-sm mb-1">Admin Login</p>
+                            <p id="profileUsername" class="text-xl font-semibold">admin</p>
+                        </div>
+                        <div class="glass rounded-2xl p-5">
+                            <p class="text-white/50 text-sm mb-1">Brand</p>
+                            <p class="text-xl font-semibold">NaDev Apprl</p>
+                        </div>
+                        <div class="glass rounded-2xl p-5">
+                            <p class="text-white/50 text-sm mb-1">Kategori</p>
+                            <p class="text-xl font-semibold">Fashion Store</p>
+                        </div>
+                        <div class="glass rounded-2xl p-5">
+                            <p class="text-white/50 text-sm mb-1">Status Project</p>
+                            <p class="text-xl font-semibold text-green-400">Demo Aktif</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] gap-8 mb-10">
+            <div class="glass rounded-3xl overflow-hidden">
+                <div class="relative">
+                    <div class="slide active">
+                        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=1200&h=700&fit=crop" alt="Fashion collection display" class="w-full h-[380px] object-cover">
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=1200&h=700&fit=crop" alt="Apparel product rack" class="w-full h-[380px] object-cover">
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&h=700&fit=crop" alt="Shopping activity" class="w-full h-[380px] object-cover">
+                    </div>
+                    <button onclick="changeSlide(-1)" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-purple-600 transition" aria-label="Previous slide">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button onclick="changeSlide(1)" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-purple-600 transition" aria-label="Next slide">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-2">Slideshow Portfolio</h3>
+                    <p class="text-white/60">Menampilkan konsep visual brand NaDev Apprl sebagai toko apparel modern dengan katalog digital dan pengalaman belanja sederhana.</p>
+                </div>
+            </div>
+
+            <aside class="glass rounded-3xl p-6">
+                <h3 class="text-2xl font-bold gradient-text mb-5">Menu Profile</h3>
+                <div class="grid gap-3">
+                    <a href="#about" class="glass rounded-2xl p-4 hover:border-purple-400 transition"><i class="fas fa-store mr-3 text-purple-300"></i>About Brand</a>
+                    <a href="#projects" class="glass rounded-2xl p-4 hover:border-purple-400 transition"><i class="fas fa-layer-group mr-3 text-purple-300"></i>Project</a>
+                    <a href="#contact" class="glass rounded-2xl p-4 hover:border-purple-400 transition"><i class="fas fa-address-book mr-3 text-purple-300"></i>Kontak & Medsos</a>
+                    <a href="#review" class="glass rounded-2xl p-4 hover:border-purple-400 transition"><i class="fas fa-star mr-3 text-purple-300"></i>Review</a>
+                </div>
+            </aside>
+        </section>
+
+        <section id="projects" class="mb-10">
+            <h3 class="text-3xl font-bold gradient-text mb-6">Project Yang Telah Dibuat</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <article class="glass rounded-3xl p-6">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-500/20 flex items-center justify-center mb-5">
+                        <i class="fas fa-shirt text-purple-300 text-xl"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-3">Katalog Apparel + CRUD</h4>
+                    <p class="text-white/60 mb-5">Halaman shop mendemonstrasikan aktivitas CRUD: tambah produk, edit produk, hapus produk, upload gambar, dan filter kategori.</p>
+                    <a href="shop.html" class="inline-flex items-center text-purple-300 hover:text-purple-200 font-semibold">Buka CRUD <i class="fas fa-arrow-right ml-2"></i></a>
+                </article>
+
+                <article class="glass rounded-3xl p-6">
+                    <div class="w-12 h-12 rounded-2xl bg-pink-500/20 flex items-center justify-center mb-5">
+                        <i class="fas fa-cart-shopping text-pink-300 text-xl"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-3">Cart & Dashboard Sales</h4>
+                    <p class="text-white/60 mb-5">Sistem cart menyimpan pesanan di localStorage, checkout membuat riwayat order, lalu dashboard menampilkan total sales, orders, dan products.</p>
+                    <a href="dashboard.html" class="inline-flex items-center text-purple-300 hover:text-purple-200 font-semibold">Lihat Dashboard <i class="fas fa-arrow-right ml-2"></i></a>
+                </article>
+            </div>
+        </section>
+
+        <section id="about" class="glass rounded-3xl p-8 mb-10">
+            <p class="text-white/50 text-sm uppercase tracking-widest mb-2">About Brand</p>
+            <h3 class="text-3xl font-bold gradient-text mb-4">NaDev Apprl</h3>
+            <p class="text-white/60 leading-relaxed">NaDev Apprl adalah konsep brand fashion yang fokus pada koleksi casual untuk pria, wanita, dan anak-anak. Website ini dibuat sebagai demo toko online sederhana dengan tampilan modern, katalog produk, cart, dan dashboard admin.</p>
+        </section>
+
+        <section id="contact" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+            <div class="glass rounded-3xl p-8">
+                <h3 class="text-3xl font-bold gradient-text mb-6">Kontak</h3>
+                <div class="space-y-4 text-white/70">
+                    <p><i class="fas fa-envelope mr-3 text-purple-300"></i>nadevapprl@example.com</p>
+                    <p><i class="fas fa-phone mr-3 text-purple-300"></i>+62 812-3456-7890</p>
+                    <p><i class="fas fa-location-dot mr-3 text-purple-300"></i>Indonesia</p>
+                </div>
+            </div>
+
+            <div class="glass rounded-3xl p-8">
+                <h3 class="text-3xl font-bold gradient-text mb-6">Medsos</h3>
+                <div class="flex flex-wrap gap-3">
+                    <a href="#" class="px-5 py-3 rounded-full bg-white/10 hover:bg-purple-500/30 transition"><i class="fab fa-instagram mr-2"></i>Instagram</a>
+                    <a href="#" class="px-5 py-3 rounded-full bg-white/10 hover:bg-purple-500/30 transition"><i class="fab fa-tiktok mr-2"></i>TikTok</a>
+                    <a href="#" class="px-5 py-3 rounded-full bg-white/10 hover:bg-purple-500/30 transition"><i class="fab fa-whatsapp mr-2"></i>WhatsApp</a>
+                    <a href="#" class="px-5 py-3 rounded-full bg-white/10 hover:bg-purple-500/30 transition"><i class="fab fa-facebook mr-2"></i>Facebook</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="review" class="mb-12">
+            <h3 class="text-3xl font-bold gradient-text mb-6">Review</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass rounded-3xl p-6">
+                    <p class="text-yellow-300 mb-3">★★★★★</p>
+                    <p class="text-white/70 mb-4">Tampilannya modern dan katalog produknya mudah dipakai.</p>
+                    <p class="font-semibold">Alya</p>
+                </div>
+                <div class="glass rounded-3xl p-6">
+                    <p class="text-yellow-300 mb-3">★★★★★</p>
+                    <p class="text-white/70 mb-4">Fitur tambah produk dan cart cocok untuk demo toko online.</p>
+                    <p class="font-semibold">Raka</p>
+                </div>
+                <div class="glass rounded-3xl p-6">
+                    <p class="text-yellow-300 mb-3">★★★★☆</p>
+                    <p class="text-white/70 mb-4">Dashboard membantu melihat ringkasan penjualan dengan cepat.</p>
+                    <p class="font-semibold">Dina</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-white/10 px-6 py-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-4 text-white/50">
+            <p>NaDev Apprl Portfolio Website</p>
+            <p>Profile, CRUD, Cart, Dashboard, Contact, Medsos, About, Review</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            updateCartBadge();
+
+            const username = localStorage.getItem('nadev_user') || 'admin';
+            document.getElementById('profileUsername').textContent = username;
+        });
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            currentSlide = (index + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        setInterval(() => {
+            changeSlide(1);
+        }, 4000);
+    </script>
+</body>
+</html>

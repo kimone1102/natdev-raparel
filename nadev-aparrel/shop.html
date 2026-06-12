@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NaDev Apprl ✨ | Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            font-size: 16px;
+        }
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #0f0f1e;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(102, 126, 234, 0.3) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(245, 87, 108, 0.3) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        
+        /* Glass Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 10px rgba(255,255,255,0.5), 0 0 20px rgba(255,255,255,0.3);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+        }
+        
+        .upload-zone {
+            border: 3px dashed rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: #a855f7;
+            background: rgba(168, 85, 247, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-gradient:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+        }
+        
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        /* Product Card - Vertical Layout */
+        .product-card {
+            width: 100%;
+            max-width: 700px;
+            transition: all 0.3s ease;
+        }
+        
+        /* Filter Button */
+        .filter-btn {
+            font-size: 16px;
+        }
+        
+        /* FONT SIZE BESAR UNTUK FORM */
+        input[type="text"],
+        input[type="number"],
+        input[type="file"],
+        textarea,
+        select {
+            font-size: 18px !important;
+            line-height: 1.5 !important;
+            padding: 12px 16px !important;
+        }
+        
+        select {
+            min-height: 50px !important;
+        }
+        
+        select option {
+            font-size: 18px !important;
+            padding: 15px 20px !important;
+            min-height: 50px !important;
+            background: #1f2937;
+            color: white;
+        }
+        
+        label {
+            font-size: 14px !important;
+        }
+        
+        button {
+            font-size: 16px !important;
+        }
+        
+        @media (max-width: 768px) {
+            .product-card {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-white">
+    <!-- Navbar -->
+    <nav class="glass sticky top-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-3xl" role="img" aria-label="Shopping bag">🛍️</span>
+                <h1 class="text-2xl font-bold neon-text">NaDev Apprl</h1>
+            </div>
+            <div class="flex items-center space-x-6">
+                <a href="shop.html" class="hover:text-purple-400 transition" aria-label="Home page">
+                    <i class="fas fa-home mr-2"></i>Home
+                </a>
+                <div class="relative inline-flex">
+                    <a href="cart.html" class="hover:text-purple-400 transition" aria-label="Cart page">
+                        <i class="fas fa-shopping-cart mr-2"></i>Cart
+                    </a>
+                    <span id="cartBadge" class="absolute -top-2 -right-3 bg-pink-500 text-white text-xs font-bold min-w-[18px] h-[18px] rounded-full hidden items-center justify-center px-1">0</span>
+                </div>
+                <a href="dashboard.html" class="hover:text-purple-400 transition" aria-label="Dashboard page">
+                    <i class="fas fa-chart-line mr-2"></i>Dashboard
+                </a>
+                <div class="relative group">
+                    <button class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-purple-500/30 hover:border-purple-400 transition" aria-label="Open profile menu" title="Profile">
+                        <i class="fas fa-user text-white"></i>
+                    </button>
+                    <div class="absolute right-0 mt-3 w-44 glass rounded-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition z-50">
+                        <a href="profile.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition">
+                            <i class="fas fa-user-circle text-purple-300"></i>My Profile
+                        </a>
+                        <button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-400 hover:bg-red-500/10 transition">
+                            <i class="fas fa-sign-out-alt"></i>Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="max-w-7xl mx-auto px-6 py-12">
+        <div class="text-center mb-12">
+            <h2 class="text-5xl md:text-6xl font-bold mb-4 gradient-text">Fresh Drops 🔥</h2>
+            <p class="text-white/60 text-lg">curated fits for the culture</p>
+        </div>
+
+        <!-- Shop Controls -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-12">
+            <div class="flex justify-center md:justify-start space-x-4 overflow-x-auto hide-scrollbar pb-2 md:pb-0" role="toolbar" aria-label="Product category filters">
+                <button onclick="filterProducts('all', this)" class="filter-btn active px-6 py-2 rounded-full bg-purple-600 text-white transition border border-purple-600">All</button>
+                <button onclick="filterProducts('Men', this)" class="filter-btn px-6 py-2 rounded-full glass hover:bg-white/10 transition border border-white/20">Men</button>
+                <button onclick="filterProducts('Women', this)" class="filter-btn px-6 py-2 rounded-full glass hover:bg-white/10 transition border border-white/20">Women</button>
+                <button onclick="filterProducts('Kids', this)" class="filter-btn px-6 py-2 rounded-full glass hover:bg-white/10 transition border border-white/20">Kids</button>
+            </div>
+            <button onclick="openUploadModal()" class="btn-gradient px-6 py-3 rounded-full font-semibold self-center md:self-auto" aria-label="Add new product">
+                <i class="fas fa-plus mr-2"></i>Add Product
+            </button>
+        </div>
+
+        <!-- Product Grid - VERTICAL LAYOUT -->
+        <div id="productGrid" class="flex flex-col gap-6 items-center max-w-3xl mx-auto px-4 pb-12" role="list" aria-label="Product list">
+            <!-- Products rendered by JS -->
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+        <div class="glass rounded-3xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="uploadModalTitle" class="text-2xl font-bold gradient-text">Add New Product 📸</h3>
+                <button onclick="closeUploadModal()" class="text-white/60 hover:text-white text-2xl" aria-label="Close upload modal">&times;</button>
+            </div>
+            
+            <form id="uploadForm" class="space-y-6">
+                <!-- Image Upload -->
+                <div class="upload-zone rounded-2xl p-8 text-center cursor-pointer" onclick="document.getElementById('productImage').click()" role="button" aria-label="Click to upload product image">
+                    <label for="productImage" class="sr-only">Pilih gambar produk</label>
+                    <input type="file" id="productImage" accept="image/*" class="hidden" onchange="previewImage(this)" title="Pilih gambar produk" aria-describedby="uploadHelp">
+                    <div id="uploadPreview" class="hidden mb-4">
+                        <img id="previewImg" class="max-h-64 mx-auto rounded-xl" alt="Preview gambar produk" title="Preview gambar produk">
+                    </div>
+                    <div id="uploadPlaceholder">
+                        <i class="fas fa-cloud-upload-alt text-5xl text-purple-400 mb-4" aria-hidden="true"></i>
+                        <p class="text-white/80">Drop your image here or click to browse</p>
+                        <p id="uploadHelp" class="text-white/40 text-sm mt-2">Supports: JPG, PNG, WEBP</p>
+                    </div>
+                </div>
+
+                <!-- Form Fields -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="prodName" class="block text-white/60 text-sm mb-2">Product Name</label>
+                        <input type="text" id="prodName" required
+                            class="w-full bg-white/5 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition"
+                            placeholder="e.g. Oversized Tee" aria-required="true">
+                    </div>
+                    <div>
+                        <label for="prodCategory" class="block text-white/60 text-sm mb-2">Category</label>
+                        <select id="prodCategory" 
+                            class="w-full bg-white/5 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition"
+                            aria-label="Pilih kategori produk">
+                            <option value="Men" class="bg-gray-800">Men</option>
+                            <option value="Women" class="bg-gray-800">Women</option>
+                            <option value="Kids" class="bg-gray-800">Kids</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div>
+                    <label for="prodPrice" class="block text-white/60 text-sm mb-2">Price (Rp)</label>
+                    <input type="number" id="prodPrice" required
+                        class="w-full bg-white/5 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition"
+                        placeholder="150000" aria-required="true">
+                </div>
+
+                <div>
+                    <label for="prodDesc" class="block text-white/60 text-sm mb-2">Description</label>
+                    <textarea id="prodDesc" rows="3"
+                        class="w-full bg-white/5 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition"
+                        placeholder="Describe your product..." aria-label="Product description"></textarea>
+                </div>
+
+                <button type="submit" class="w-full btn-gradient py-4 rounded-xl font-bold text-lg">
+                    <i class="fas fa-save mr-2" aria-hidden="true"></i>
+                    <span id="submitBtnText">Save Product</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 glass px-6 py-4 rounded-2xl hidden transform translate-y-20 transition-transform duration-300 z-50 border border-white/20" role="alert" aria-live="polite">
+        <div class="flex items-center space-x-3">
+            <i class="fas fa-check-circle text-green-400 text-xl" aria-hidden="true"></i>
+            <span id="toastMessage" class="text-white">Success!</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Fix font size untuk select via JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            const select = document.getElementById('prodCategory');
+            if (select) {
+                select.style.fontSize = '18px';
+                select.style.padding = '15px';
+                Array.from(select.options).forEach(option => {
+                    option.style.fontSize = '18px';
+                    option.style.padding = '15px 20px';
+                });
+            }
+            
+            checkAuth();
+            renderProducts();
+            
+            const uploadZone = document.querySelector('.upload-zone');
+            uploadZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadZone.classList.add('dragover');
+            });
+            uploadZone.addEventListener('dragleave', () => {
+                uploadZone.classList.remove('dragover');
+            });
+            uploadZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadZone.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length) {
+                    document.getElementById('productImage').files = files;
+                    previewImage(document.getElementById('productImage'));
+                }
+            });
+        });
+
+        function openUploadModal() {
+            document.getElementById('uploadModal').classList.remove('hidden');
+            document.getElementById('uploadModal').focus();
+        }
+
+        function closeUploadModal() {
+            const modal = document.getElementById('uploadModal');
+            modal.classList.add('hidden');
+            delete modal.dataset.editId;
+            document.getElementById('uploadForm').reset();
+            document.getElementById('uploadPreview').classList.add('hidden');
+            document.getElementById('uploadPlaceholder').classList.remove('hidden');
+            document.getElementById('submitBtnText').textContent = 'Save Product';
+            document.getElementById('uploadModalTitle').textContent = 'Add New Product 📸';
+        }
+
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('previewImg').src = e.target.result;
+                    document.getElementById('previewImg').alt = 'Preview: ' + input.files[0].name;
+                    document.getElementById('uploadPreview').classList.remove('hidden');
+                    document.getElementById('uploadPlaceholder').classList.add('hidden');
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function renderProducts(category = 'all') {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+            
+            let products = JSON.parse(localStorage.getItem('nadev_products')) || [];
+            
+            if (products.length === 0) {
+                products = [
+                    {
+                        id: 1,
+                        name: 'Classic Men Tee',
+                        category: 'Men',
+                        price: 250000,
+                        description: 'Premium cotton oversized tee for men',
+                        image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700&h=500&fit=crop',
+                        date: new Date().toISOString()
+                    },
+                    {
+                        id: 2,
+                        name: 'Elegant Women Dress',
+                        category: 'Women',
+                        price: 450000,
+                        description: 'Beautiful dress for special occasions',
+                        image: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=700&h=500&fit=crop',
+                        date: new Date().toISOString()
+                    },
+                    {
+                        id: 3,
+                        name: 'Kids Colorful Jacket',
+                        category: 'Kids',
+                        price: 180000,
+                        description: 'Fun and colorful jacket for kids',
+                        image: 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=700&h=500&fit=crop',
+                        date: new Date().toISOString()
+                    }
+                ];
+                localStorage.setItem('nadev_products', JSON.stringify(products));
+            }
+            
+            const filtered = category === 'all' 
+                ? products 
+                : products.filter(p => p.category === category);
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="text-center py-12 w-full">
+                        <i class="fas fa-box-open text-6xl text-white/20 mb-4"></i>
+                        <p class="text-white/60 text-lg">No products found in this category</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card bg-white/5 rounded-2xl overflow-hidden border border-white/10 card-hover shadow-xl';
+                card.setAttribute('role', 'listitem');
+                card.innerHTML = `
+                    <div class="relative">
+                        <img src="${product.image}" 
+                             alt="${product.name}" 
+                             class="w-full h-80 object-cover"
+                             onerror="this.src='https://placehold.co/700x500/667eea/ffffff?text=${encodeURIComponent(product.name)}'">
+                        <span class="absolute top-4 left-4 px-4 py-1 bg-purple-600 rounded-full text-xs font-semibold">
+                            ${product.category}
+                        </span>
+                        <div class="absolute top-4 right-4 flex space-x-2">
+                            <button onclick="editProduct(${product.id})" 
+                                    class="w-10 h-10 bg-blue-500 hover:bg-blue-600 rounded-full flex items-center justify-center transition shadow-lg" 
+                                    aria-label="Edit ${product.name}">
+                                <i class="fas fa-edit text-white"></i>
+                            </button>
+                            <button onclick="deleteProduct(${product.id})" 
+                                    class="w-10 h-10 bg-red-500 hover:bg-red-600 rounded-full flex items-center justify-center transition shadow-lg" 
+                                    aria-label="Delete ${product.name}">
+                                <i class="fas fa-trash text-white"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2 text-white">${product.name}</h3>
+                        <p class="text-white/60 text-sm mb-4">${product.description || 'No description'}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-3xl font-bold text-purple-400">Rp ${product.price.toLocaleString('id-ID')}</span>
+                            <button onclick="addToCart(${product.id})" class="btn-gradient px-6 py-3 rounded-full font-semibold text-sm">
+                                <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function editProduct(id) {
+            const products = JSON.parse(localStorage.getItem('nadev_products')) || [];
+            const product = products.find(p => p.id === id);
+            
+            if (!product) return;
+            
+            const modal = document.getElementById('uploadModal');
+            modal.dataset.editId = id;
+            
+            document.getElementById('prodName').value = product.name;
+            document.getElementById('prodCategory').value = product.category;
+            document.getElementById('prodPrice').value = product.price;
+            document.getElementById('prodDesc').value = product.description || '';
+            
+            if (product.image) {
+                document.getElementById('previewImg').src = product.image;
+                document.getElementById('uploadPreview').classList.remove('hidden');
+                document.getElementById('uploadPlaceholder').classList.add('hidden');
+            }
+            
+            document.getElementById('submitBtnText').textContent = 'Update Product';
+            document.getElementById('uploadModalTitle').textContent = 'Edit Product ✏️';
+            
+            modal.classList.remove('hidden');
+        }
+
+        function deleteProduct(id) {
+            if (!confirm('Yakin ingin menghapus produk ini?')) return;
+            
+            let products = JSON.parse(localStorage.getItem('nadev_products')) || [];
+            products = products.filter(p => p.id !== id);
+            localStorage.setItem('nadev_products', JSON.stringify(products));
+            
+            showToast('Produk berhasil dihapus! 🗑️');
+            renderProducts();
+        }
+
+        function addToCart(id) {
+            const products = JSON.parse(localStorage.getItem('nadev_products')) || [];
+            const product = products.find(p => p.id === id);
+            if (product) {
+                showToast(`${product.name} ditambahkan ke cart! 🛒`);
+            }
+        }
+
+        function addToCart(id) {
+            const products = JSON.parse(localStorage.getItem('nadev_products')) || [];
+            const cart = JSON.parse(localStorage.getItem('nadev_cart')) || [];
+            const product = products.find(p => p.id === id);
+
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.quantity = (existingItem.quantity || 1) + 1;
+                showToast(`${product.name} quantity ditambah!`);
+            } else {
+                cart.push({ ...product, quantity: 1 });
+                showToast(`${product.name} ditambahkan ke cart!`);
+            }
+
+            localStorage.setItem('nadev_cart', JSON.stringify(cart));
+            updateCartBadge();
+        }
+
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const modal = document.getElementById('uploadModal');
+            const editId = modal.dataset.editId;
+            const imageFile = document.getElementById('productImage').files[0];
+            
+            let products = JSON.parse(localStorage.getItem('nadev_products')) || [];
+
+            const processSave = (finalImageUrl) => {
+                const productData = {
+                    name: document.getElementById('prodName').value,
+                    category: document.getElementById('prodCategory').value,
+                    price: parseInt(document.getElementById('prodPrice').value),
+                    description: document.getElementById('prodDesc').value,
+                    image: finalImageUrl
+                };
+
+                if (editId) {
+                    const index = products.findIndex(p => p.id == editId);
+                    if (index !== -1) {
+                        products[index] = { ...products[index], ...productData };
+                    }
+                    showToast('Produk berhasil diupdate! ✨');
+                } else {
+                    productData.id = Date.now();
+                    productData.date = new Date().toISOString();
+                    products.push(productData);
+                    showToast('Produk berhasil ditambahkan! 🎉');
+                }
+
+                localStorage.setItem('nadev_products', JSON.stringify(products));
+                closeUploadModal();
+                renderProducts();
+            };
+
+            if (imageFile) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    processSave(event.target.result);
+                };
+                reader.readAsDataURL(imageFile);
+            } else {
+                if (editId) {
+                    const oldProduct = products.find(p => p.id == editId);
+                    processSave(oldProduct ? oldProduct.image : 'https://placehold.co/700x500/667eea/ffffff?text=No+Image');
+                } else {
+                    showToast('Please upload an image! 📸');
+                }
+            }
+        });
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.remove('translate-y-20'), 100);
+            setTimeout(() => {
+                toast.classList.add('translate-y-20');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 3000);
+        }
+
+        function filterProducts(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('bg-purple-600', 'text-white', 'border-purple-600');
+                b.classList.add('glass', 'border-white/20');
+            });
+            btn.classList.remove('glass', 'border-white/20');
+            btn.classList.add('bg-purple-600', 'text-white', 'border-purple-600');
+            
+            renderProducts(category);
+        }
+    </script>
+</body>
+</html>
